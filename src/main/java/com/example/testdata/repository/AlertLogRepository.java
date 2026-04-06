@@ -8,6 +8,11 @@ import java.time.LocalDateTime;
 
 import com.example.testdata.db.ConnectionManager;
 
+/**
+ * alert_log テーブルへの挿入を行うリポジトリ。
+ *
+ * insert メソッドは警報発生を表すレコードを追加する。
+ */
 public class AlertLogRepository {
 
     private static final String SQL =
@@ -31,6 +36,22 @@ public class AlertLogRepository {
         this.connectionManager = connectionManager;
     }
 
+    /**
+     * alert_log テーブルに 1 レコード挿入する。
+     *
+     * @param unitNo unit_no
+     * @param occurredAt 発生日時
+     * @param actionType アクション種別（例: "OCCUR"）
+     * @param alertTag 警報タグ
+     * @param alertName1 表示名1
+     * @param alertName2 表示名2
+     * @param alertSeverity 警報の厳密度（例: warn/alert）
+     * @param columnNo カラム番号（nullable）
+     * @param firsthit 初回検知フラグ
+     * @param flick フリック表示の有無
+     * @param yokokuColor 表示色
+     * @throws SQLException DB 操作失敗時
+     */
     public void insert(
             int unitNo,
             LocalDateTime occurredAt,

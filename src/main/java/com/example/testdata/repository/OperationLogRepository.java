@@ -9,6 +9,11 @@ import java.time.LocalDateTime;
 
 import com.example.testdata.db.ConnectionManager;
 
+/**
+ * operation_log テーブルへの挿入を行うリポジトリ。
+ *
+ * 各メソッドは DB への単純な INSERT を行う。トランザクション制御は呼び出し側で必要に応じて行う。
+ */
 public class OperationLogRepository {
 
     private static final String SQL =
@@ -30,6 +35,20 @@ public class OperationLogRepository {
         this.connectionManager = connectionManager;
     }
 
+    /**
+     * operation_log テーブルに 1 レコード挿入する。
+     *
+     * @param unitNo unit_no
+     * @param graphicType graphic_type（例: "VDU"）
+     * @param vduNo VDU 番号（nullable）
+     * @param occurredAt 発生日時
+     * @param actionType アクション種別（例: "OPEN"）
+     * @param pageId ページ ID
+     * @param controlId コントロール ID（nullable）
+     * @param buttonId ボタン ID（nullable）
+     * @param value 数値値（nullable）
+     * @throws SQLException DB 操作失敗時
+     */
     public void insert(
             int unitNo,
             String graphicType,
